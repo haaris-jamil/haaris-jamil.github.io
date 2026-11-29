@@ -122,7 +122,7 @@ def observation_table_layout(inner):
 
 def document_html(title, caption, inner, back="index.html"):
     css_version = (
-        "20261130-report-highlights" if 'class="report-highlight"' in inner
+        "20261130-green-report-excerpts" if 'class="report-excerpt-image"' in inner
         else "20261129-lesson-audit-1"
     )
     caption_markup = "" if caption in EDITORIAL_CAPTIONS else f"<p>{esc(caption)}</p>"
