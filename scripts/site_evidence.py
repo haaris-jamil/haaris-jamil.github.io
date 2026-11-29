@@ -202,7 +202,37 @@ def correct_goal_one(markup):
     )
 
 
+REFLECTION_WORDING = {
+    "reflection-week-3.html": (
+        "Their willingness to seek help showed participation, although it did not establish independent understanding.",
+        "I was encouraged by the change. I still needed to find out what they could explain on their own.",
+    ),
+    "reflection-week-4.html": (
+        "The oral responses gave me some useful information, although they did not tell me what every student had understood.",
+        "The oral responses gave me some useful information. I still needed a way to check what each student had understood.",
+    ),
+    "goal-2.html": (
+        "The circuit guide gave groups a clearer starting point, although the class and task introduction also differed, so I cannot attribute improved completion to the guide alone.",
+        "The circuit guide gave groups a clearer starting point. Since I also worked with a different class and introduced the task differently, it is difficult to say how much the guide helped students complete it.",
+    ),
+    "standard-3.html": (
+        "I felt that these conversations helped me get to know them and created opportunities to build relationships, although I cannot assume that every student experienced them in the same way.",
+        "I felt that these conversations helped me get to know the students and begin to build relationships. To understand how the students experienced those conversations, I would need to ask them.",
+    ),
+    "standard-6.html": (
+        "This gave me some information, although I did not have a response from every student.",
+        "Their answers gave me a sense of what some students had understood. I still needed to check with those I had not heard from.",
+    ),
+    "doc-1Es1bZb9LRCxcKM10jqAupm2NIFU6uCEhntrQNQsCoyk.html": (
+        "This helped me put the experience into perspective, although it does not change the fact that I was unable to get these students to complete the learning task.",
+        "This helped me put the experience into perspective. I still needed to find a way to help these students complete the task.",
+    ),
+}
+
+
 def reconcile_page(page_name, markup):
+    if page_name in REFLECTION_WORDING:
+        markup = markup.replace(*REFLECTION_WORDING[page_name])
     if page_name == "learning-events.html":
         return reconcile_register(markup)
     if page_name == "standard-6.html":
