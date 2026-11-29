@@ -4,6 +4,7 @@ The Google Drive files remain the source records. This module removes export
 scaffolding from their rendered HTML and supplies concise lesson-focus fields
 where the source template left them blank.
 """
+import difflib
 import html
 import re
 
@@ -289,10 +290,12 @@ def _drop_duplicate_reflection(markup):
             continue
         end = next((item.start() for item in headings if item.start() > heading.start()), len(markup))
         duplicate_text = _plain(markup[heading.end():end]).casefold()
-        if duplicate_text and (duplicate_text in post_text or post_text in duplicate_text):
+        if not duplicate_text:
+            continue
+        similarity = difflib.SequenceMatcher(None, post_text, duplicate_text).ratio()
+        if duplicate_text in post_text or post_text in duplicate_text or similarity >= 0.78:
             return markup[:heading.start()] + markup[end:]
     return markup
-
 
 def prepare_lesson_markup(document_id, markup):
     """Clean rendered lesson-plan HTML without changing the source Google Doc."""
