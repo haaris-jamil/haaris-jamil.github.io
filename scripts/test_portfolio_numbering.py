@@ -19,9 +19,10 @@ class PortfolioNumberingTests(unittest.TestCase):
                        for g in (1, 2) for n in range(1, 13)}
         self.events[1, 2]['status'] = 'Not delivered'
 
-    def test_contiguous_without_changing_source_keys(self):
+    def test_unit_numbering_preserves_undelivered_gap(self):
         self.assertEqual([layout.portfolio_number(1, n, self.events)
-                          for n in range(1, 13) if n != 2], list(range(1, 12)))
+                          for n in range(1, 13) if n != 2],
+                         [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
         self.assertEqual([layout.portfolio_number(2, n, self.events)
                           for n in range(1, 13)], list(range(1, 13)))
 
@@ -29,7 +30,8 @@ class PortfolioNumberingTests(unittest.TestCase):
         table = layout.lesson_table(1, {}, self.events, {}, {}, {})
         self.assertNotIn('id="science-1-lesson-2"', table)
         self.assertIn('id="science-1-lesson-3"', table)
-        self.assertIn('Lesson 02</span>', table)
+        self.assertIn('Lesson 03</span>', table)
+        self.assertNotIn('Lesson 02</span>', table)
         self.assertNotIn('was not delivered', table)
 
     def test_class_slides_and_shared_worksheet(self):
