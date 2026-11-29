@@ -74,7 +74,7 @@ WORKSHEET_OVERRIDES = {
 LESSON_TITLE_OVERRIDES = {
     (1, 9): "How do we generate electricity?",
     (1, 10): "Turbine design challenge",
-    (2, 6): "Graphing demonstration and switched-outlet practical",
+    (2, 6): "Reliable connections and switched outlets",
 }
 EVIDENCE_LABELS = {
     "1jnws3tkTTA1DPXzfPSvdWrAzeyD0HWJM": "Worksheet samples",
@@ -200,19 +200,33 @@ PLAN_RE = re.compile(r"^Lesson\s*0?(\d{1,2})\s*[:.\-–]?\s*(.*)", re.I)
 
 
 def portfolio_number(group, number, events):
-    """Display consecutive teaching entries; source keys remain stable."""
-    return sum(1 for n in range(1, number + 1)
-               if events.get((group, n), {}).get("status") != "Not delivered")
+    """Keep the lesson number from the planned unit sequence.
+
+    Undelivered slots are omitted from the table, but later lessons retain
+    their original unit numbers so published plans and evidence stay aligned.
+    """
+    return number
 
 
 def exclude_from_website(entry):
     """Skip redacted observation duplicates, except the approved Student Voice PDF."""
     if entry.get("id") == "1eBxsYyTaPqJJ4byG3CSqaxWeI3w4fMfM" and entry.get("mimeType") == "application/pdf":
         return False
+    path = entry.get("path", [])
+    name = entry.get("name", "") or ""
+    if entry.get("id") in {
+        "1MjKCuAMEZMyR3x-FFanlguVEQIhMlDaltSbboD4CycM",
+        "1j2aFR0vJ4pi07YoeZMh4PbtUxBYFxaCoIAo29CaDZUo",
+    }:
+        return True
+    if "99 Superseded Plans and Resources" in path:
+        return True
+    if SOURCE_PLANS in path and re.search(r"not delivered", name, re.I):
+        return True
     return (
-        entry.get("path", [""])[0] == "02 Observations"
+        (path or [""])[0] == "02 Observations"
         and entry.get("mimeType") != "application/vnd.google-apps.folder"
-        and bool(REDACTED_RE.search(entry.get("name", "")))
+        and bool(REDACTED_RE.search(name))
     )
 
 
@@ -478,20 +492,17 @@ def other_materials(entries, by_id, linked, events, plans):
     unmatched_slides = [
         x for x in entries if x.get("id") not in matched and SLIDES_FOLDER in x.get("path", [])
     ]
-    plans_history = [x for x in entries if "99 Superseded Plans and Resources" in x.get("path", [])]
     unassigned_slides = unmatched_slides
     lesson_attached = set()
     lesson_attached.update(fid for pair in WORKSHEETS.values() for fid, _ in pair)
     lesson_attached.update(MIXED_EVIDENCE_ID_SET)
     lesson_attached.update(fid for items in WORKSHEET_OVERRIDES.values() for fid, _ in items)
-    lesson_attached.update(fid for items in EXTRA_CLASS_EVIDENCE.values() for fid, _ in items)
     lesson_attached.update(
         file["id"] for files in class_evidence_from_files(entries, linked).values()
         for file in files
     )
     ignore = matched | lesson_attached
     ignore.update(fid for fid, _, _ in OTHER_LEARNING_EVENTS)
-    ignore.update(x["id"] for x in plans_history)
     ignore.update(x["id"] for x in unmatched_slides)
     other_files = [x for x in entries if x.get("id") not in ignore
                    and not lesson_plan_entry(x) and x.get("id") != UNIT_OVERVIEW_ID]
@@ -500,39 +511,7 @@ def other_materials(entries, by_id, linked, events, plans):
               "Additional decks are retained here until their class or lesson is confirmed."),
         group("Other teaching and planning resources", other_files),
     ]
-    missed = []
-    for (class_group, lesson), event in sorted(events.items()):
-        if event["status"] != "Not delivered":
-            continue
-        plan = plans.get((class_group, lesson))
-        plan_item = get_link(plan, linked, "Prepared lesson plan") if plan else "Plan not available"
-        slides = make_resources(
-            [(fid, "Prepared slides") for fid in SLIDE_MAP.get((class_group, lesson), [])],
-            by_id, linked
-        )
-        missed.append(
-            f'<li><strong>Year 10 Science {class_group}, Lesson {lesson:02}</strong> '
-            f'({esc(event["date"])}): <strong>Not delivered by me.</strong> '
-            'Preparation evidence only, not completed teaching or evidence of student learning. '
-            + plan_item + ' · ' + slides + '</li>'
-        )
-    missed_block = (
-        '<details class="planning-history"><summary>Prepared but not delivered</summary>'
-        '<p>These resources were prepared for missed timetable slots. They do not count as '
-        'completed teaching or evidence of learning, and their original dates remain recorded '
-        'in the Learning Events Register.</p><ul class="resource-list">'
-        + "".join(missed) + "</ul></details>"
-    ) if missed else ""
-    return (
-        '<details class="planning-history"><summary>Other teaching resources</summary>'
-        + "".join(sections) + "</details>"
-        '<details class="planning-history"><summary>Planning history</summary>'
-        + '<details class="planning-history"><summary>Superseded versions</summary>'
-        '<p>The original unit overview and earlier planning records show the development of '
-        'the unit. Current class-specific plans and the delivery register take precedence.</p>'
-        + group("Earlier plans and worksheets", plans_history)
-        + '</details></details>'
-    )
+    return "".join(sections)
 
 
 def short_name(entry):
@@ -556,10 +535,8 @@ def teaching_body(entries, linked, events):
         '<p class="teaching-intro">Follow each class from planning through delivery and evidence. '
         'Dates and delivery statuses come from the Learning Events Register. Lesson plans and '
         'presentations are working documents that evolve with teaching experience.</p>'
-        '<p class="lesson-sequence-note">Lessons are numbered consecutively within each class’s '
-        'teaching sequence. Dates and topics show how each class progressed. Planned lessons are '
-        'clearly marked. Original resource numbering is retained in source documents and the '
-        'Learning Events Register.</p>'
+        '<p class="lesson-sequence-note">Lesson numbers follow the original unit sequence. Lesson 2 in '
+        'Science 1 was not delivered, so the next delivered lesson remains Lesson 3.</p>'
         '<nav class="lesson-jump" aria-label="Lesson sequence navigation">'
         '<a href="#science-1">Year 10 Science 1</a><a href="#science-2">Year 10 Science 2</a>'
         '<a href="#other-learning-events">Other learning events</a>'

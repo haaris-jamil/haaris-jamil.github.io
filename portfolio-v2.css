@@ -346,3 +346,8 @@ body main .lesson-table td:nth-child(3) a[href],
 body main .lesson-table td:nth-child(4) a[href]{
  white-space:nowrap;
 }
+
+/* Lesson plans use the full article width so their teaching tables do not leave a large unused column. */
+.lesson-plan-page>.shell{max-width:1400px}
+.lesson-plan-page .reflection-prose{max-width:none}
+.lesson-plan-page .reflection-prose table{width:100%;table-layout:auto}

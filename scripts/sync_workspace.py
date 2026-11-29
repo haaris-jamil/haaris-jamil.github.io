@@ -28,6 +28,9 @@ from lesson_layout import (
     lesson_plan_entry, lesson_number, plan_page_info, strip_duplicate_title,
     slide_page_info,
 )
+from lesson_review import (
+    finish_portfolio_page, is_wide_document, prepare_lesson_markup,
+)
 from site_links import make_local_map, rewrite_html
 from evidence_media import publish_inline_media
 from other_event_pages import publish_other_event_pages
@@ -124,18 +127,19 @@ def document_html(title, caption, inner, back="index.html"):
     links = "".join(
         f'<a href="{esc(target)}">{esc(label)}</a>' for label, target in NAV
     )
+    section_class = "section lesson-plan-page" if is_wide_document(title, caption) else "section"
     return f"""<!doctype html>
 <html lang="en-NZ"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | ProfEx 1</title>
-<link rel="stylesheet" href="portfolio-v2.css?v=20261121-calm-4"><script defer src="script.js"></script>
+<link rel="stylesheet" href="portfolio-v2.css?v=20261129-lesson-audit-1"><script defer src="script.js"></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="sitehead"><div class="headinner">
 <a class="brand" href="index.html"><span class="monogram">HJ</span>
 <span>Haaris Jamil <small>Professional Experience 1</small></span></a>
 <button class="menu" aria-controls="nav" aria-expanded="false">Menu ☰</button>
 <nav id="nav" aria-label="Main navigation">{links}</nav></div></header>
-<main id="main"><section class="section"><div class="shell">
+<main id="main"><section class="{section_class}"><div class="shell">
 <div class="sectionhead"><p class="eyebrow">Professional Experience 1</p>
 <h2>{esc(title)}</h2>{caption_markup}</div>
 {inner}
@@ -372,6 +376,10 @@ def main():
         # Deliberately remove website copies of redacted observation duplicates;
         # nothing is deleted or changed in Google Drive.
         stale_id = e["id"]
+        if e.get("mimeType") == DOC_MIME:
+            Path(f"doc-{stale_id}.html").unlink(missing_ok=True)
+            shutil.rmtree(Path("assets/doc-images") / stale_id, ignore_errors=True)
+            continue
         if is_unpublished_root_file(e):
             # Remove previously published copies and cached previews, but leave
             # the original Google Drive entries completely unchanged.
@@ -383,6 +391,10 @@ def main():
         if stale_id == PEPEHA_SLIDES_ID:
             Path(f"slides-{stale_id}.html").unlink(missing_ok=True)
             shutil.rmtree(Path("assets/slides") / stale_id, ignore_errors=True)
+            continue
+        if e.get("mimeType") == DOC_MIME:
+            Path(f"doc-{stale_id}.html").unlink(missing_ok=True)
+            shutil.rmtree(Path("assets/doc-images") / stale_id, ignore_errors=True)
             continue
         Path(f"file-{stale_id}.html").unlink(missing_ok=True)
         shutil.rmtree(Path("assets/drive") / stale_id, ignore_errors=True)
@@ -470,6 +482,7 @@ def main():
                         if detail:
                             title, caption = detail
                             markup = strip_duplicate_title(markup, lesson_number(entry))
+                            markup = prepare_lesson_markup(fid, markup)
                         else:
                             title, caption = entry["name"], "Portfolio source document"
                         markup = strip_repeated_document_heading(markup, title)
@@ -628,6 +641,7 @@ def main():
         updated, changes = rewrite_html(original, local_pages, local_folders)
         updated = reconcile_page(html_page, updated)
         updated = improve_image_alts(updated)
+        updated = finish_portfolio_page(html_page, updated)
         if updated != original:
             write(html_page, updated)
         for name, amount in changes.items():
