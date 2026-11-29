@@ -351,3 +351,39 @@ body main .lesson-table td:nth-child(4) a[href]{
 .lesson-plan-page>.shell{max-width:1400px}
 .lesson-plan-page .reflection-prose{max-width:none}
 .lesson-plan-page .reflection-prose table{width:100%;table-layout:auto}
+
+.placement-period {
+  border-block: 1px solid var(--border);
+}
+.placement-period p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding-block: 1rem;
+}
+.placement-period strong {
+  color: var(--accent-dark);
+}
+.report-excerpt-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.report-excerpt-image > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.report-highlight {
+  position: absolute;
+  background: rgba(255, 205, 55, 0.48);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}

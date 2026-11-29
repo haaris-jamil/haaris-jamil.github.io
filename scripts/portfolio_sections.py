@@ -310,6 +310,175 @@ def _standard_evidence_rows(markup):
 
 
 
+# Percent offsets from the top-left of each original report screenshot.
+# Each rectangle follows one line of a selected sentence.
+REPORT_HIGHLIGHTS = {
+    "kix.bchdx0iftk3d.webp": (
+        "Clear learning goals and purposeful teaching.",
+        (72.16, 15.19, 21.76, 8.13),
+        (49.81, 25.8, 45.61, 10.25),
+        (49.74, 36.75, 17.55, 10.25),
+    ),
+    "kix.rbu08p93c3kc.webp": (
+        "Adapting the electrical circuits unit using assessment and student feedback.",
+        (72.71, 56.25, 24.08, 6.25),
+        (1.22, 64.58, 94.04, 6.25),
+        (1.22, 72.92, 92.97, 6.25),
+        (1.15, 81.25, 96.56, 6.25),
+        (1.22, 89.58, 48.85, 6.25),
+    ),
+    "kix.ybyn1quw5cym.webp": (
+        "Evidence-based planning that reflects the students and local community.",
+        (1.15, 34.1, 86.93, 9.54),
+        (1.15, 46.82, 63.15, 9.54),
+        (20.34, 59.54, 77.98, 9.54),
+    ),
+    "kix.77zrsfc2rwz2.webp": (
+        "Combining teacher instruction, visual models and scaffolded handouts.",
+        (22, 41.44, 75.15, 5.38),
+        (1.15, 48.61, 36.85, 5.38),
+    ),
+    "kix.1gudtmn6ph41.webp": (
+        "Connecting turbine design with a local field investigation and refining the trip structure.",
+        (1.35, 23.52, 86.35, 3.18),
+        (1.15, 26.93, 93.46, 2.61),
+        (1.15, 30.45, 77.12, 3.3),
+        (1.15, 33.86, 74.81, 3.18),
+        (1.15, 37.27, 87.31, 3.3),
+        (0.96, 40.68, 79.23, 3.3),
+        (1.15, 44.2, 90.77, 3.3),
+        (0.96, 47.61, 72.88, 2.61),
+        (1.15, 51.02, 73.65, 3.3),
+        (1.15, 54.43, 25.77, 3.18),
+        (0.96, 80.57, 89.04, 2.61),
+        (0.96, 83.98, 88.65, 2.61),
+        (1.15, 87.39, 81.92, 3.3),
+        (1.15, 90.8, 79.42, 2.61),
+        (1.15, 94.32, 45.96, 2.61),
+    ),
+    "kix.ejiduqcg7qfp.webp": (
+        "Mentor feedback recommending extra circuit diagrams to extend learners.",
+        (49.81, 63.96, 43.21, 10.25),
+        (49.74, 74.56, 45.84, 9.89),
+        (49.66, 85.16, 39.16, 10.25),
+    ),
+    "kix.hw1mpabwh9m5.webp": (
+        "Post-lesson discussion and recommendations on planning, the whiteboard and checking progress.",
+        (3.35, 14.59, 88.53, 3.57),
+        (3.35, 19.35, 90.84, 3.57),
+        (3.35, 24.11, 91.66, 3.57),
+        (3.43, 64.76, 94.49, 3.57),
+        (3.35, 69.51, 94.79, 3.57),
+        (3.35, 74.27, 86.52, 3.57),
+        (3.43, 83.89, 82.73, 3.57),
+        (3.35, 88.65, 78.18, 3.57),
+        (3.35, 93.41, 93.15, 3.57),
+    ),
+    "kix.le2kg490vsjk.webp": (
+        "Seeking feedback, reflecting on lessons and using feedback to revise plans.",
+        (1.15, 14.58, 92.13, 6.25),
+        (1.22, 22.92, 81.35, 6.25),
+        (88.15, 31.44, 3.13, 4.73),
+        (1.15, 39.58, 66.36, 6.25),
+        (19.19, 81.25, 78.52, 6.25),
+        (1.22, 89.58, 48.85, 6.25),
+    ),
+    "kix.l7vscgryz3qs.webp": (
+        "Working with individual groups to explain, ask questions and encourage curiosity.",
+        (1.56, 64.52, 91.07, 5.2),
+        (1.56, 69.89, 81.25, 5.2),
+        (1.56, 75.45, 85.49, 5.2),
+        (1.79, 80.82, 92.86, 5.2),
+        (1.56, 86.2, 91.52, 5.02),
+        (1.79, 91.58, 22.99, 5.2),
+    ),
+    "kix.21vdl7mwn1wp.webp": (
+        "Building reciprocal relationships with learners, continued in the next image.",
+        (24.07, 79.69, 72.05, 12.89),
+    ),
+    "kix.7kyata9ydwyy.webp": (
+        "Learning to pronounce students’ names and collaborating with other science teachers.",
+        (1.15, 6.45, 95.57, 13.31),
+        (1.15, 24.19, 85.63, 13.31),
+        (1.15, 41.94, 38.38, 13.31),
+    ),
+    "kix.t95ko0t7nxef.webp": (
+        "Stating learning objectives through several formats and supporting individual groups.",
+        (1.79, 18.28, 74.55, 4.12),
+        (1.79, 23.66, 87.5, 5.2),
+        (1.79, 29.03, 92.19, 5.02),
+        (1.56, 34.41, 46.65, 4.12),
+        (1.56, 64.52, 91.07, 5.2),
+        (1.56, 69.89, 81.25, 5.2),
+        (1.56, 75.45, 85.49, 5.2),
+        (1.79, 80.82, 92.86, 5.2),
+        (1.56, 86.2, 91.52, 5.02),
+        (1.79, 91.58, 22.99, 5.2),
+    ),
+    "kix.6w5t3xm9lfl2.webp": (
+        "Connecting the practical to prior learning and balancing student choice with guidance.",
+        (1.35, 16.99, 89.04, 3.24),
+        (0.96, 20.46, 90.96, 3.35),
+        (0.96, 23.47, 94.81, 4.28),
+        (1.15, 27.4, 84.42, 3.35),
+        (0.96, 30.98, 95, 3.35),
+        (1.15, 34.45, 91.15, 3.24),
+        (1.15, 37.92, 23.65, 2.66),
+        (0.96, 55.38, 94.23, 3.35),
+        (0.96, 58.96, 34.42, 2.66),
+        (0.96, 73.29, 89.62, 3.24),
+        (1.15, 76.76, 87.69, 3.35),
+        (1.15, 80.23, 75.38, 3.24),
+        (1.15, 83.7, 88.65, 3.24),
+        (1.15, 87.28, 90.19, 3.35),
+        (1.15, 90.75, 93.27, 3.35),
+        (0.96, 94.22, 40.96, 3.24),
+    ),
+    "kix.dtsdmpuin6lm.webp": (
+        "Using learning resources and visual models, with feedback on whole-class progress and pacing.",
+        (22.08, 26.92, 72.08, 5.38),
+        (1.15, 34.26, 94.92, 5.38),
+        (1.15, 41.44, 96, 5.38),
+        (1.15, 48.61, 96.92, 5.38),
+        (1.15, 55.79, 92.77, 5.38),
+        (1.15, 62.97, 12.92, 4.24),
+    ),
+    "kix.jlzd5jsbg651.webp": (
+        "Teaching well-structured curriculum-aligned lessons and using digital tools to support learning.",
+        (1.15, 35.32, 91.44, 15.14),
+        (1.15, 55.5, 97.55, 15.14),
+        (1.22, 75.69, 89.76, 15.14),
+    ),
+    "kix.hixwargx2qlx.webp": (
+        "Using responsive classroom management, calm de-escalation and positive expectations.",
+        (1.15, 5.56, 92.05, 11.46),
+        (1.15, 20.83, 97.78, 11.46),
+        (1.15, 36.11, 94.65, 11.46),
+        (1.15, 51.39, 90.21, 11.46),
+        (1.15, 66.67, 41.06, 11.46),
+    ),
+}
+
+
+def _highlight_report_image(img):
+    source = re.search(r'\bsrc="([^"]+)"', img)
+    if not source:
+        return img
+    highlight = REPORT_HIGHLIGHTS.get(source[1].rsplit("/", 1)[-1])
+    if not highlight:
+        return img
+    description, *lines = highlight
+    img = re.sub(r'\s+alt="[^"]*"', "", img)
+    alt = html.escape("Highlighted report evidence. " + description, quote=True)
+    img = img.replace("<img ", f'<img alt="{alt}" ', 1)
+    marks = "".join(
+        f'<span class="report-highlight" aria-hidden="true" '
+        f'style="left:{x}%;top:{y}%;width:{width}%;height:{height}%"></span>'
+        for x, y, width, height in lines
+    )
+    return f'<div class="report-excerpt-image">{img}{marks}</div>'
+
+
 def _format_report_excerpts(markup):
     """Keep the source Doc's snapshots with their linked source captions."""
     pattern = re.compile(
@@ -324,6 +493,10 @@ def _format_report_excerpts(markup):
         styled = []
         for img in images:
             img = re.sub(r'\sstyle="[^"]*"', '', img)
+            highlighted = _highlight_report_image(img)
+            if highlighted != img:
+                styled.append(highlighted)
+                continue
             styled.append(img.replace('<img ', '<img style="display:block;width:100%;max-width:100%;height:auto;margin:0 0 .5rem;border:1px solid #dbe4df;border-radius:6px" ', 1))
         return (
             '<li class="report-excerpt-item"><figure class="report-excerpt" '
