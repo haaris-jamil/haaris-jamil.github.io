@@ -19,6 +19,7 @@ from google.auth.transport.requests import AuthorizedSession
 from google.oauth2 import service_account
 
 from sync_reflections import (
+    REFLECTION_TITLES,
     render_blocks, render_document as render_published,
     page as reflection_page, finish_page as finish_reflection_page
 )
@@ -293,18 +294,6 @@ def section_index(title, desc, entries, linked, errors, category):
             'Learning events register</a></p>'
         )
     return document_html(title, desc, '<div class="portfolio-sources">' + "".join(panels) + "</div>")
-
-
-REFLECTION_TITLES = {
-    1: 'Student engagement',
-    2: 'Building relationships',
-    3: 'Using prior knowledge to guide lesson sequencing',
-    4: 'Checking individual understanding',
-    5: 'Responsive teaching',
-    6: 'Designing practical tasks with a clear purpose',
-    7: 'Scaffolding independent problem-solving',
-    8: 'Evaluating the design and delivery of a field investigation',
-}
 
 
 def reflection_index(weeks):

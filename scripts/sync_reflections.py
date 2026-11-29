@@ -192,6 +192,18 @@ def finish_page(week, markup, published_weeks):
     return REFLECTION_PAGER.sub("", markup).replace(ALL_REFLECTIONS_LINK, pager + ALL_REFLECTIONS_LINK)
 
 
+REFLECTION_TITLES = {
+    1: 'Student engagement',
+    2: 'Building relationships',
+    3: 'Using prior knowledge to guide lesson sequencing',
+    4: 'Checking individual understanding',
+    5: 'Responsive teaching',
+    6: 'Designing practical tasks with a clear purpose',
+    7: 'Scaffolding independent problem-solving',
+    8: 'Evaluating the design and delivery of a field investigation',
+}
+
+
 def page(week, rendered):
     rendered = re.sub(
         rf"^\s*<h[1-6]>\s*Week\s*{week}\s*:?\s*(?:Weekly\s+)?Reflection\s*</h[1-6]>\s*",
@@ -201,6 +213,8 @@ def page(week, rendered):
         f'<a href="{target}">{html.escape(label)}</a>' for label, target in NAV
     )
     title = f"Week {week} Reflection"
+    theme = REFLECTION_TITLES.get(week)
+    subtitle = f'<p class="reflection-theme">{html.escape(theme)}</p>\n' if theme else ""
     article = ""
     if rendered:
         article = (
@@ -228,7 +242,7 @@ def page(week, rendered):
 <div class="sectionhead">
 <p class="eyebrow"><a href="reflections.html">04 · Weekly Reflections</a> / Week {week}</p>
 <h2>{title}</h2>
-</div>
+{subtitle}</div>
 {article}{ALL_REFLECTIONS_LINK}
 </div></section></main>
 <footer><div class="shell footinner"><strong>Haaris Jamil · ProfEx 1</strong>
