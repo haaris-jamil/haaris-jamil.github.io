@@ -295,12 +295,27 @@ def section_index(title, desc, entries, linked, errors, category):
     return document_html(title, desc, '<div class="portfolio-sources">' + "".join(panels) + "</div>")
 
 
+REFLECTION_TITLES = {
+    1: 'Student engagement',
+    2: 'Building relationships',
+    3: 'Using prior knowledge to guide lesson sequencing',
+    4: 'Checking individual understanding',
+    5: 'Responsive teaching',
+    6: 'Designing practical tasks with a clear purpose',
+    7: 'Scaffolding independent problem-solving',
+    8: 'Evaluating the design and delivery of a field investigation',
+}
+
+
 def reflection_index(weeks):
     cards = []
-    for w, _name in sorted(weeks.items()):
+    for w in sorted(weeks):
+        title = REFLECTION_TITLES.get(w)
+        heading = esc(title) if title else f'Week {w}'
+        label = f'Week {w}' if title else f'{w:02}'
         cards.append(
             f'<a class="tile" href="reflection-week-{w}.html"><span class="number">'
-            f'{w:02}</span><h3>Week {w}</h3><span class="jump">Read reflection ↗</span></a>'
+            f'{label}</span><h3>{heading}</h3><span class="jump">Read reflection ↗</span></a>'
         )
     return document_html(
         "Weekly reflections",
