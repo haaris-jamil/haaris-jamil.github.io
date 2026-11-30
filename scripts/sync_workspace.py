@@ -672,6 +672,10 @@ def main():
     print(f"Published {len(linked)} source entries; {len(failures)} failures; "
           f"{len(not_auto)} link-only or non-synced files; "
           f"{len(incomplete)} presentation limitations.")
+    from sync_profex2 import sync as sync_profex2
+
+    sync_profex2(session, all_doc_html)
+
 
 
 if __name__ == "__main__":
