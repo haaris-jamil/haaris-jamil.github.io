@@ -375,6 +375,43 @@ def _format_report_excerpts(markup):
     return pattern.sub(figure, markup)
 
 
+def _format_farewell_collage(markup):
+    replies = (
+        ("science", "Science teacher", "I think you will be a great teacher. Good luck with everything. Kia pai to raa."),
+        ("deputy", "Deputy principal", "You have been a delight to have here."),
+        ("learning-support", "Learning support coordinator", "It has been great having you here and I wish you all the best with your teaching career."),
+        ("social-science", "Social science teacher", "I am glad you have enjoyed our special school!"),
+        ("technology", "Technology teacher", "You have been great. The students have been lucky to have your enthusiasm and skill. Keep in touch and pop in when you are around. Take care."),
+        ("student-secretary", "Student secretary", "All the best for your future!"),
+        ("principal", "Principal", "All the best with the next stage of your career."),
+    )
+    cards = []
+    for index, (filename, role, excerpt) in enumerate(replies):
+        tilt = "-0.75deg" if index % 2 == 0 else "0.75deg"
+        cards.append(
+            f'<figure style="width:100%;max-width:350px;margin:0 auto;background:white;'
+            f'border:1px solid #cedbd6;border-radius:4px;box-shadow:0 4px 10px #173b3720;'
+            f'transform:rotate({tilt})">'
+            f'<figcaption style="padding:.55rem .7rem 0;color:#174e4a;font-weight:700">'
+            f'{role}</figcaption>'
+            f'<img src="assets/portfolio-evidence/farewell-collage/{filename}.jpg" '
+            f'alt="{html.escape(excerpt, quote=True)}" loading="lazy" '
+            f'style="display:block;width:100%;height:auto;margin:0;border:0"></figure>'
+        )
+    collage = (
+        '<div class="farewell-collage" role="group" aria-label="Farewell email screenshots" '
+        'style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));'
+        'gap:1rem;align-items:start;padding:1rem;margin:1rem 0 1.75rem;'
+        'border-radius:8px;background:#e8efed">' + "".join(cards) + "</div>\n"
+    )
+    return re.sub(
+        r'<h4>Science teacher</h4>[\s\S]*?(?=<h4>Returning after placement</h4>)',
+        lambda match: collage if "<h4>Principal</h4>" in match[0] else match[0],
+        markup,
+        count=1,
+    )
+
+
 def adapt_source(fid, markup):
     kind, number, title = NEW_DOCUMENTS[fid]
     # The page wrapper supplies the title. Avoid displaying the same heading twice.
@@ -413,6 +450,7 @@ def adapt_source(fid, markup):
             if not replaced:
                 markup += _standing_wave_player()
     elif number == 3:
+        markup = _format_farewell_collage(markup)
         markup = markup.replace(
             '<h3>Colleague correspondence</h3>',
             '<h3 id="colleague-correspondence">Colleague correspondence</h3>',
