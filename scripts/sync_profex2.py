@@ -71,7 +71,21 @@ def write_hubs(items, published):
         f'<a class="topic-card" href="{slug}"><h3>{esc(label)}</h3><p>{esc(desc)}</p></a>'
         for slug, label, desc in CATEGORIES.values()
     )
-    write("index.html", page("Professional Experience 2", f'<div class="topic-card-grid">{cards}</div>'))
+    report_cards = []
+    for item in items:
+        if item["folders"][-1] != "Placement reports":
+            continue
+        route = published.get(item["id"])
+        title = esc(item["name"])
+        label = f'<a class="report-link" href="{route}">{title}</a>' if route else title
+        report_cards.append(f'<article class="report-card"><h3>{label}</h3></article>')
+    status = "" if any(item["id"] in published for item in items if item["folders"][-1] == "Placement reports") else EMPTY
+    reports = (
+        '<section class="portfolio-source-group" aria-labelledby="placement-reports">'
+        '<h3 id="placement-reports">Placement reports</h3>' + status
+        + '<div class="topic-card-grid">' + "".join(report_cards) + '</div></section>'
+    )
+    write("index.html", page("Professional Experience 2", f'<div class="topic-card-grid">{cards}</div>' + reports))
     for category, (slug, label, desc) in CATEGORIES.items():
         groups = defaultdict(list)
         for item in items:
