@@ -1,8 +1,23 @@
 (() => {
+  const collagePath = 'assets/portfolio-evidence/farewell-collage-original.png';
+  const originalCollageLink = document.querySelector(`a[href="${collagePath}"]`);
+  if (originalCollageLink) {
+    originalCollageLink.href = 'farewell-collage.html';
+    originalCollageLink.textContent = 'Open zoomable collage ↗';
+  }
+  const collage = document.querySelector(`img[src="${collagePath}"]`);
+  if (collage && !collage.closest('a')) {
+    const link = document.createElement('a');
+    link.href = 'farewell-collage.html';
+    link.className = 'photo-zoom';
+    link.setAttribute('aria-label', 'Open zoomable farewell email collage');
+    collage.before(link);
+    link.append(collage);
+  }
   const photos = [...document.querySelectorAll(
     'main img, article img, .drive-figure img, .evidence-photo img'
   )].filter(img => !img.closest('nav, button, [role="button"], .evidence-player')
-    && !img.matches('[width="1"], [height="1"]'));
+    && img !== collage && !img.matches('[width="1"], [height="1"]'));
   if (photos.length) {
     const dialog = document.createElement('dialog');
     dialog.className = 'photo-viewer';

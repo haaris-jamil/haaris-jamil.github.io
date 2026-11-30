@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farewell email collage | ProfEx 1</title>
+<link rel="stylesheet" href="portfolio-v2.css">
+<style>
+  main { padding: 1rem; }
+  h1 { margin: .4rem 0; font: normal clamp(1.5rem, 4vw, 2.4rem) Georgia, serif; }
+  .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-block: .75rem; }
+  .toolbar select { font: inherit; padding: .4rem; border: 1px solid #b6cac0; border-radius: 5px; }
+  .toolbar p { margin: 0; color: var(--muted); }
+  .collage-view { overflow: auto; height: 70vh; height: 70dvh; border: 1px solid var(--border); border-radius: 6px; background: #e8efed; }
+  .collage-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .collage-view img { display: block; width: 3660px; max-width: none; height: auto; }
+</style>
+</head>
+<body>
+<main>
+  <a href="standard-3.html#colleague-correspondence">← Back to colleague correspondence</a>
+  <h1>Farewell email collage</h1>
+  <div class="toolbar">
+    <label for="zoom">Zoom</label>
+    <select id="zoom">
+      <option value="fit">Fit to width</option>
+      <option value="1">100%</option>
+      <option value="1.5" selected>150%</option>
+      <option value="2">200%</option>
+      <option value="2.5">250%</option>
+      <option value="3">300%</option>
+    </select>
+    <p id="pan-hint">Swipe or scroll to move around the collage.</p>
+  </div>
+  <div class="collage-view" id="collage-view" role="region" aria-label="Farewell email collage" aria-describedby="pan-hint" tabindex="0">
+    <img id="collage" src="assets/portfolio-evidence/farewell-collage-original.png" width="2440" height="1790" alt="Seven farewell email replies with identifying details covered.">
+  </div>
+</main>
+<script>
+  const zoom = document.getElementById('zoom');
+  const view = document.getElementById('collage-view');
+  const image = document.getElementById('collage');
+  const sourceWidth = Number(image.getAttribute('width'));
+
+  function resizeCollage() {
+    const { clientWidth, clientHeight, scrollLeft, scrollTop } = view;
+    const centreX = (scrollLeft + clientWidth / 2) / image.offsetWidth;
+    const centreY = (scrollTop + clientHeight / 2) / image.offsetHeight;
+
+    image.style.width = zoom.value === 'fit' ? '100%' : `${sourceWidth * Number(zoom.value)}px`;
+    view.scrollLeft = centreX * image.offsetWidth - clientWidth / 2;
+    view.scrollTop = centreY * image.offsetHeight - clientHeight / 2;
+  }
+
+  zoom.addEventListener('change', resizeCollage);
+</script>
+</body>
+</html>
