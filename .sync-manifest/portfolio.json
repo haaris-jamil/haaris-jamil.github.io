@@ -1,5 +1,10 @@
 {
-  "failures": [],
+  "failures": [
+    {
+      "path": "06 Teaching & Planning/01 Year 10 Science - Electricity/03 Lesson Slides/Y10 Science 2/Lesson 09: Turbine design challenge - Y10 Science 2",
+      "reason": "Slide thumbnail download failed: HTTP 502"
+    }
+  ],
   "files": {
     "1-oJ1DiAlpguzskaFK6dEmY2XNW8X6PTk": {
       "modifiedTime": "2026-11-09T23:09:04.542Z",
@@ -707,7 +712,7 @@
   "linkRewriting": {
     "anchors": 88,
     "plain_urls": 3,
-    "source_footers": 94,
+    "source_footers": 93,
     "unresolved": 1
   },
   "notAutomaticallySynced": [],
