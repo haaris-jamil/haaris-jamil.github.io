@@ -1,3 +1,11 @@
+// Cloudflare Web Analytics: shared hostname, path-filtered reports.
+if (!document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token": "d99b8b9a095b42f9a1928dcfe1988743"}');
+  document.head.appendChild(beacon);
+}
 (() => {
   const collagePath = 'assets/portfolio-evidence/farewell-collage-original.png';
   const originalCollageLink = document.querySelector(`a[href="${collagePath}"]`);
